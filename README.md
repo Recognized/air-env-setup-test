@@ -1,11 +1,30 @@
 # Acme platform
 
-Root of the Acme platform monorepo. The services live in their own private repositories and are cloned into this folder:
+This file provides guidance to developers and AI agents on how to work with the Acme platform as a single repository.
 
-- `orders/`: orders service (Node)
-- `billing/`: billing service (Node)
+## Repository structure
 
-Run `./scripts/clone-subprojects` to clone them all. In cloud environments `.air/cloud/startup.sh` does it with a
-read-only GitHub token.
+This is a 'monorepo' containing the Acme core services. To work with it, check out the following repositories:
 
-`scripts/` has the shared tooling. Test it with `node --test scripts/*.test.js`.
+* check out https://github.com/Recognized/acme-orders to the ./orders folder under the root
+* check out https://github.com/Recognized/acme-billing to the ./billing folder under the root
+* check out https://github.com/Recognized/acme-users to the ./users folder under the root
+
+Use `./scripts/clone-subprojects` to clone all the sub-projects at once.
+
+- **orders/**: orders service (Node)
+- **billing/**: billing service (Node)
+- **users/**: user management service (Node)
+- **docker/**: Docker Compose configuration for local development
+- **scripts/**: shared tooling
+
+## Build and test
+
+Each service: `npm ci && npm test` in its folder. Shared tooling: `node --test scripts/*.test.js`.
+
+## Local development
+
+```bash
+cd docker
+docker compose up  # starts the databases
+```
