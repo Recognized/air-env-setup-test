@@ -16,21 +16,18 @@ if [ "$AIR_STARTUP_MODE" != warmup ]; then
     fi
 fi
 
-if [ -z "$AUTH_BRIDGE_TOKEN" ]; then
-    echo "No AUTH_BRIDGE_TOKEN specified, skip subprojects clone"
+if [ -z "$ACME_BOT_TOKEN" ]; then
+    echo "No ACME_BOT_TOKEN specified, skip subprojects clone"
     exit 0
 fi
 
 ROOT_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
 
-echo "Acquiring GH_TOKEN"
-GH_TOKEN=$(curl -fsS -H "Authorization: Bearer $AUTH_BRIDGE_TOKEN" -XPOST 'https://auth-bridge.acme.example/token')
-
 ASKPASS_SCRIPT=$(mktemp)
 trap 'rm -f "$ASKPASS_SCRIPT"' EXIT
 cat > "$ASKPASS_SCRIPT" <<EOF
 #!/bin/sh
-echo "$GH_TOKEN"
+echo "$ACME_BOT_TOKEN"
 EOF
 chmod +x "$ASKPASS_SCRIPT"
 
