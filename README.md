@@ -8,4 +8,4 @@ Root of the Acme platform monorepo. The services live in their own private repos
 Run `./scripts/clone-subprojects` to clone them all. In cloud environments `.air/cloud/startup.sh` does it with a
 read-only GitHub token.
 
-`scripts/` has the shared tooling. Test it with `node --test scripts/`.
+`scripts/` has the shared tooling. Test it with `node --test scripts/*.test.js`.
